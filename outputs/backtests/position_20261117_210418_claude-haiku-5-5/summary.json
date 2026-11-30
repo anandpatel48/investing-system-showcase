@@ -1,0 +1,597 @@
+{
+  "stream": "position",
+  "generated_at": "2026-11-17T21:04:18",
+  "config": {
+    "tickers": [
+      "AAPL",
+      "ABBV",
+      "ADBE",
+      "AMD",
+      "AMZN",
+      "BA",
+      "COST",
+      "CSCO",
+      "CVX",
+      "DIS",
+      "F",
+      "FDX",
+      "GE",
+      "GM",
+      "GOOGL",
+      "INTC",
+      "JNJ",
+      "KO",
+      "LMT",
+      "META",
+      "MSFT",
+      "NFLX",
+      "NKE",
+      "NVDA",
+      "PEP",
+      "PFE",
+      "SBUX",
+      "T",
+      "TGT",
+      "TSLA",
+      "UBER",
+      "UNH",
+      "VZ",
+      "WMT",
+      "XOM"
+    ],
+    "n_tickers_requested": 35,
+    "benchmark": "SPY",
+    "decision_every_bars": 10,
+    "gate": 7.0,
+    "top_k": 5,
+    "start": "2023-01-01",
+    "oos_start": "2026-07-01",
+    "end": "2026-11-17",
+    "llm_mode": "sync",
+    "model": "claude-haiku-5-5",
+    "effort": "medium"
+  },
+  "in_sample": {
+    "start": "2023-01-18",
+    "end": "2026-09-08",
+    "n_decisions": 2846,
+    "n_dates": 87,
+    "n_tickers": 35,
+    "all_candidates_excess": {
+      "n_trades": 2846,
+      "hit_rate": 0.423,
+      "mean_return": -0.00613,
+      "median_return": -0.02794,
+      "std_return": 0.12478,
+      "avg_win": 0.11167,
+      "avg_loss": -0.09257,
+      "profit_factor": 0.885,
+      "sharpe_per_trade": -0.0492,
+      "sharpe_annualised_approx": -0.116,
+      "avg_bars_held": 45.0
+    },
+    "all_candidates_raw_mean": 0.02733,
+    "open_at_end_share": 0.0,
+    "signals": {
+      "rules_score": {
+        "gate": {
+          "score_col": "rules_score",
+          "gate": 7.0,
+          "candidates": 2846,
+          "gated": {
+            "n_trades": 713,
+            "hit_rate": 0.3731,
+            "mean_return": -0.01768,
+            "median_return": -0.04458,
+            "std_return": 0.1258,
+            "avg_win": 0.11502,
+            "avg_loss": -0.09664,
+            "profit_factor": 0.708,
+            "sharpe_per_trade": -0.1405,
+            "sharpe_annualised_approx": -0.338,
+            "avg_bars_held": 43.66
+          },
+          "return_column": "excess_return",
+          "all_candidates": {
+            "n_trades": 2846,
+            "hit_rate": 0.423,
+            "mean_return": -0.00613,
+            "median_return": -0.02794,
+            "std_return": 0.12478,
+            "avg_win": 0.11167,
+            "avg_loss": -0.09257,
+            "profit_factor": 0.885,
+            "sharpe_per_trade": -0.0492,
+            "sharpe_annualised_approx": -0.116,
+            "avg_bars_held": 45.0
+          },
+          "random_null": {
+            "trials": 1000,
+            "null_mean": -0.00584,
+            "null_p05": -0.01236,
+            "null_p95": 0.00098
+          },
+          "p_value_vs_random": 1.0,
+          "ic": {
+            "ic": -0.0429,
+            "t_stat": -2.29,
+            "n": 2846
+          },
+          "calibration": [
+            {
+              "bucket": "[0.0, 4.0)",
+              "n": 227,
+              "mean_return": 0.02252,
+              "hit_rate": 0.4802
+            },
+            {
+              "bucket": "[4.0, 5.0)",
+              "n": 424,
+              "mean_return": -0.00518,
+              "hit_rate": 0.4175
+            },
+            {
+              "bucket": "[5.0, 6.0)",
+              "n": 783,
+              "mean_return": -0.00816,
+              "hit_rate": 0.4508
+            },
+            {
+              "bucket": "[6.0, 6.5)",
+              "n": 435,
+              "mean_return": -0.01913,
+              "hit_rate": 0.354
+            },
+            {
+              "bucket": "[6.5, 7.0)",
+              "n": 264,
+              "mean_return": 0.0263,
+              "hit_rate": 0.5492
+            },
+            {
+              "bucket": "[7.0, 8.0)",
+              "n": 464,
+              "mean_return": -0.01443,
+              "hit_rate": 0.3901
+            },
+            {
+              "bucket": "[8.0, 10.01)",
+              "n": 249,
+              "mean_return": -0.02374,
+              "hit_rate": 0.3414
+            }
+          ],
+          "max_drawdown_10pct_sizing": -0.76469,
+          "final_equity_10pct_sizing": 0.2678,
+          "exit_reasons": {
+            "time_stop": 353,
+            "stop_loss": 231,
+            "target_1+time_stop": 102,
+            "target_1+target_2+time_stop": 25,
+            "target_1+stop_loss": 2
+          }
+        },
+        "top_k": {
+          "k": 5,
+          "n_dates": 86,
+          "top_k_n_trades": 430,
+          "top_k_hit_rate": 0.3744,
+          "top_k_mean_return": -0.02008,
+          "top_k_median_return": -0.04519,
+          "top_k_std_return": 0.12592,
+          "top_k_avg_win": 0.11105,
+          "top_k_avg_loss": -0.09856,
+          "top_k_profit_factor": 0.674,
+          "top_k_sharpe_per_trade": -0.1595,
+          "top_k_sharpe_annualised_approx": -0.377,
+          "top_k_avg_bars_held": 45.06,
+          "distinct_names_picked": 21,
+          "avg_turnover_between_dates": 0.092,
+          "random_null_mean": -0.00596,
+          "random_null_p05": -0.01467,
+          "random_null_p95": 0.00256,
+          "p_value_vs_random": 0.997,
+          "picks_raw_mean_return": 0.01281,
+          "picks_mean_spy_return": 0.03289
+        },
+        "cross_sectional_ic": {
+          "mean_ic": -0.0329,
+          "t_stat": -1.45,
+          "share_positive": 0.453,
+          "n_dates": 86
+        }
+      }
+    }
+  },
+  "out_of_sample": {
+    "start": "2026-07-09",
+    "end": "2026-11-17",
+    "n_decisions": 350,
+    "n_dates": 10,
+    "n_tickers": 35,
+    "all_candidates_excess": {
+      "n_trades": 350,
+      "hit_rate": 0.5343,
+      "mean_return": 0.00793,
+      "median_return": 0.00688,
+      "std_return": 0.10918,
+      "avg_win": 0.09247,
+      "avg_loss": -0.08905,
+      "profit_factor": 1.191,
+      "sharpe_per_trade": 0.0726,
+      "sharpe_annualised_approx": 0.204,
+      "avg_bars_held": 31.81
+    },
+    "all_candidates_raw_mean": -0.00478,
+    "open_at_end_share": 0.457,
+    "signals": {
+      "rules_score": {
+        "gate": {
+          "score_col": "rules_score",
+          "gate": 7.0,
+          "candidates": 350,
+          "gated": {
+            "n_trades": 86,
+            "hit_rate": 0.4767,
+            "mean_return": -0.00629,
+            "median_return": -0.00827,
+            "std_return": 0.10349,
+            "avg_win": 0.0857,
+            "avg_loss": -0.09009,
+            "profit_factor": 0.867,
+            "sharpe_per_trade": -0.0607,
+            "sharpe_annualised_approx": -0.191,
+            "avg_bars_held": 25.35
+          },
+          "return_column": "excess_return",
+          "all_candidates": {
+            "n_trades": 350,
+            "hit_rate": 0.5343,
+            "mean_return": 0.00793,
+            "median_return": 0.00688,
+            "std_return": 0.10918,
+            "avg_win": 0.09247,
+            "avg_loss": -0.08905,
+            "profit_factor": 1.191,
+            "sharpe_per_trade": 0.0726,
+            "sharpe_annualised_approx": 0.204,
+            "avg_bars_held": 31.81
+          },
+          "random_null": {
+            "trials": 1000,
+            "null_mean": 0.00768,
+            "null_p05": -0.00925,
+            "null_p95": 0.02396
+          },
+          "p_value_vs_random": 0.9121,
+          "ic": {
+            "ic": -0.0405,
+            "t_stat": -0.76,
+            "n": 350
+          },
+          "calibration": [
+            {
+              "bucket": "[4.0, 5.0)",
+              "n": 59,
+              "mean_return": 0.00148,
+              "hit_rate": 0.4746
+            },
+            {
+              "bucket": "[5.0, 6.0)",
+              "n": 135,
+              "mean_return": 0.01822,
+              "hit_rate": 0.6
+            },
+            {
+              "bucket": "[6.0, 6.5)",
+              "n": 25,
+              "mean_return": 0.00111,
+              "hit_rate": 0.52
+            },
+            {
+              "bucket": "[6.5, 7.0)",
+              "n": 45,
+              "mean_return": 0.01648,
+              "hit_rate": 0.5333
+            },
+            {
+              "bucket": "[7.0, 8.0)",
+              "n": 64,
+              "mean_return": -0.00331,
+              "hit_rate": 0.4844
+            },
+            {
+              "bucket": "[8.0, 10.01)",
+              "n": 22,
+              "mean_return": -0.01495,
+              "hit_rate": 0.4545
+            }
+          ],
+          "max_drawdown_10pct_sizing": -0.23066,
+          "final_equity_10pct_sizing": 0.9431,
+          "exit_reasons": {
+            "end_of_data": 37,
+            "stop_loss": 31,
+            "time_stop": 8,
+            "target_1+time_stop": 6,
+            "target_1+end_of_data": 2,
+            "target_1+target_2+time_stop": 1,
+            "target_1+target_2+stop_loss": 1
+          }
+        },
+        "top_k": {
+          "k": 5,
+          "n_dates": 10,
+          "top_k_n_trades": 50,
+          "top_k_hit_rate": 0.5,
+          "top_k_mean_return": -0.00365,
+          "top_k_median_return": -0.00281,
+          "top_k_std_return": 0.10709,
+          "top_k_avg_win": 0.08494,
+          "top_k_avg_loss": -0.09225,
+          "top_k_profit_factor": 0.921,
+          "top_k_sharpe_per_trade": -0.0341,
+          "top_k_sharpe_annualised_approx": -0.102,
+          "top_k_avg_bars_held": 28.22,
+          "distinct_names_picked": 8,
+          "avg_turnover_between_dates": 0.067,
+          "random_null_mean": 0.00752,
+          "random_null_p05": -0.01508,
+          "random_null_p95": 0.03183,
+          "p_value_vs_random": 0.7752,
+          "picks_raw_mean_return": -0.01808,
+          "picks_mean_spy_return": -0.01442
+        },
+        "cross_sectional_ic": {
+          "mean_ic": -0.0226,
+          "t_stat": -0.53,
+          "share_positive": 0.6,
+          "n_dates": 10
+        }
+      },
+      "llm_score": {
+        "gate": {
+          "score_col": "llm_score",
+          "gate": 7.0,
+          "candidates": 350,
+          "gated": {
+            "n_trades": 52,
+            "hit_rate": 0.3846,
+            "mean_return": -0.02103,
+            "median_return": -0.02372,
+            "std_return": 0.10226,
+            "avg_win": 0.07939,
+            "avg_loss": -0.0838,
+            "profit_factor": 0.592,
+            "sharpe_per_trade": -0.2057,
+            "sharpe_annualised_approx": -0.642,
+            "avg_bars_held": 25.88
+          },
+          "return_column": "excess_return",
+          "all_candidates": {
+            "n_trades": 350,
+            "hit_rate": 0.5343,
+            "mean_return": 0.00793,
+            "median_return": 0.00688,
+            "std_return": 0.10918,
+            "avg_win": 0.09247,
+            "avg_loss": -0.08905,
+            "profit_factor": 1.191,
+            "sharpe_per_trade": 0.0726,
+            "sharpe_annualised_approx": 0.204,
+            "avg_bars_held": 31.81
+          },
+          "random_null": {
+            "trials": 1000,
+            "null_mean": 0.00766,
+            "null_p05": -0.01505,
+            "null_p95": 0.03066
+          },
+          "p_value_vs_random": 0.989,
+          "ic": {
+            "ic": -0.0339,
+            "t_stat": -0.63,
+            "n": 350
+          },
+          "calibration": [
+            {
+              "bucket": "[0.0, 4.0)",
+              "n": 71,
+              "mean_return": -0.00315,
+              "hit_rate": 0.4648
+            },
+            {
+              "bucket": "[4.0, 5.0)",
+              "n": 64,
+              "mean_return": 0.02309,
+              "hit_rate": 0.625
+            },
+            {
+              "bucket": "[5.0, 6.0)",
+              "n": 83,
+              "mean_return": 0.02616,
+              "hit_rate": 0.5904
+            },
+            {
+              "bucket": "[6.0, 6.5)",
+              "n": 28,
+              "mean_return": 0.02062,
+              "hit_rate": 0.6786
+            },
+            {
+              "bucket": "[6.5, 7.0)",
+              "n": 52,
+              "mean_return": -0.00256,
+              "hit_rate": 0.5
+            },
+            {
+              "bucket": "[7.0, 8.0)",
+              "n": 31,
+              "mean_return": -0.02888,
+              "hit_rate": 0.3226
+            },
+            {
+              "bucket": "[8.0, 10.01)",
+              "n": 21,
+              "mean_return": -0.00946,
+              "hit_rate": 0.4762
+            }
+          ],
+          "max_drawdown_10pct_sizing": -0.13333,
+          "final_equity_10pct_sizing": 0.8939,
+          "exit_reasons": {
+            "end_of_data": 21,
+            "stop_loss": 20,
+            "target_1+time_stop": 6,
+            "time_stop": 3,
+            "target_1+target_2+time_stop": 1,
+            "target_1+end_of_data": 1
+          }
+        },
+        "top_k": {
+          "k": 5,
+          "n_dates": 10,
+          "top_k_n_trades": 50,
+          "top_k_hit_rate": 0.34,
+          "top_k_mean_return": -0.02483,
+          "top_k_median_return": -0.06009,
+          "top_k_std_return": 0.10383,
+          "top_k_avg_win": 0.08973,
+          "top_k_avg_loss": -0.08385,
+          "top_k_profit_factor": 0.551,
+          "top_k_sharpe_per_trade": -0.2392,
+          "top_k_sharpe_annualised_approx": -0.723,
+          "top_k_avg_bars_held": 27.58,
+          "distinct_names_picked": 9,
+          "avg_turnover_between_dates": 0.133,
+          "random_null_mean": 0.00752,
+          "random_null_p05": -0.01508,
+          "random_null_p95": 0.03183,
+          "p_value_vs_random": 0.991,
+          "picks_raw_mean_return": -0.0392,
+          "picks_mean_spy_return": -0.01436
+        },
+        "cross_sectional_ic": {
+          "mean_ic": -0.0207,
+          "t_stat": -0.36,
+          "share_positive": 0.5,
+          "n_dates": 10
+        }
+      }
+    }
+  },
+  "llm_scoring": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "mode": "sync",
+    "requested": 350,
+    "scored": 350,
+    "failed": 0,
+    "skipped_budget": 0,
+    "from_cache": 350,
+    "cost_usd": 0.0,
+    "original_cost_usd": 0.0879,
+    "failures": []
+  },
+  "llm_vs_rules_agreement": {
+    "n": 350,
+    "spearman": 0.8688,
+    "gate_agreement": 0.88
+  },
+  "matched_selectivity": {
+    "llm_trades": 52,
+    "rules_gate": 7.55,
+    "rules": {
+      "score_col": "rules_score",
+      "gate": 7.55,
+      "candidates": 350,
+      "gated": {
+        "n_trades": 54,
+        "hit_rate": 0.5,
+        "mean_return": -0.00044,
+        "median_return": -0.00049,
+        "std_return": 0.10487,
+        "avg_win": 0.08583,
+        "avg_loss": -0.08671,
+        "profit_factor": 0.99,
+        "sharpe_per_trade": -0.0042,
+        "sharpe_annualised_approx": -0.013,
+        "avg_bars_held": 27.02
+      },
+      "return_column": "excess_return",
+      "all_candidates": {
+        "n_trades": 350,
+        "hit_rate": 0.5343,
+        "mean_return": 0.00793,
+        "median_return": 0.00688,
+        "std_return": 0.10918,
+        "avg_win": 0.09247,
+        "avg_loss": -0.08905,
+        "profit_factor": 1.191,
+        "sharpe_per_trade": 0.0726,
+        "sharpe_annualised_approx": 0.204,
+        "avg_bars_held": 31.81
+      },
+      "random_null": {
+        "trials": 1000,
+        "null_mean": 0.00783,
+        "null_p05": -0.01437,
+        "null_p95": 0.03021
+      },
+      "p_value_vs_random": 0.7323,
+      "ic": {
+        "ic": -0.0405,
+        "t_stat": -0.76,
+        "n": 350
+      },
+      "calibration": [
+        {
+          "bucket": "[4.0, 5.0)",
+          "n": 59,
+          "mean_return": 0.00148,
+          "hit_rate": 0.4746
+        },
+        {
+          "bucket": "[5.0, 6.0)",
+          "n": 135,
+          "mean_return": 0.01822,
+          "hit_rate": 0.6
+        },
+        {
+          "bucket": "[6.0, 6.5)",
+          "n": 25,
+          "mean_return": 0.00111,
+          "hit_rate": 0.52
+        },
+        {
+          "bucket": "[6.5, 7.0)",
+          "n": 45,
+          "mean_return": 0.01648,
+          "hit_rate": 0.5333
+        },
+        {
+          "bucket": "[7.0, 8.0)",
+          "n": 64,
+          "mean_return": -0.00331,
+          "hit_rate": 0.4844
+        },
+        {
+          "bucket": "[8.0, 10.01)",
+          "n": 22,
+          "mean_return": -0.01495,
+          "hit_rate": 0.4545
+        }
+      ],
+      "max_drawdown_10pct_sizing": -0.13793,
+      "final_equity_10pct_sizing": 0.9947,
+      "exit_reasons": {
+        "end_of_data": 24,
+        "stop_loss": 17,
+        "time_stop": 6,
+        "target_1+time_stop": 4,
+        "target_1+end_of_data": 2,
+        "target_1+target_2+time_stop": 1
+      }
+    }
+  }
+}

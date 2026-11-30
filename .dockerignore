@@ -1,0 +1,13 @@
+.env
+venv/
+.venv/
+.git/
+.claude/
+.pytest_cache/
+__pycache__/
+**/__pycache__/
+data/
+logs/
+outputs/
+*.pyc
+.DS_Store

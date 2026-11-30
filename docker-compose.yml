@@ -1,0 +1,33 @@
+# Two services sharing one data volume:
+#   dashboard — Streamlit UI on :8501 (set READ_ONLY=1 to expose publicly)
+#   scheduler — runs the pipeline every weekday after the close
+#
+#   docker compose up -d --build
+#
+# Keys come from .env (never baked into the image).
+
+services:
+  dashboard:
+    build: .
+    env_file: .env
+    environment:
+      READ_ONLY: "${READ_ONLY:-0}"
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+  scheduler:
+    build: .
+    command: ["python", "scheduler.py"]
+    env_file: .env
+    environment:
+      TZ: America/New_York
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./logs:/app/logs
+    restart: unless-stopped

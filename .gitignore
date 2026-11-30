@@ -1,0 +1,51 @@
+# Environment — NEVER commit this
+.env
+
+# Personal Claude Code overrides (this machine only)
+.claude/settings.local.json
+
+# Database (local only)
+data/investing.db
+data/*.db
+data/*.db-*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Outputs (generated files)
+outputs/charts/*.png
+outputs/emails/*.html
+logs/*.log
+
+# Raw data cache
+data/raw/
+data/processed/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Local LLM response cache (reproducible from the API; can be large)
+data/llm_cache/
+
+# Generated Excel reports
+outputs/reports/
+
+# Only the curated runs referenced from the README are committed (see git add)
+outputs/backtests/*
+!outputs/backtests/LATEST
+outputs/evals/*
+!outputs/evals/LATEST

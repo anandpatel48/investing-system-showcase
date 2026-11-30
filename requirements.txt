@@ -1,0 +1,34 @@
+# Core
+anthropic>=0.117.0
+mcp>=1.2,<2              # MCP server (mcp_server.py)
+python-dotenv>=1.0.0
+
+# Data fetching
+praw>=7.7.0
+yfinance>=0.2.40
+requests>=2.31.0
+
+# Data processing
+pandas>=2.1.0
+numpy>=1.26.0
+
+# Charting
+mplfinance>=0.12.10b0
+matplotlib>=3.8.0
+
+# Reporting
+openpyxl>=3.1.0
+
+# Scheduling
+schedule>=1.2.0
+
+# Database
+# sqlite3 is built into Python — no install needed
+
+# Dashboard (optional, run separately)
+streamlit>=1.32.0
+plotly>=5.20.0
+
+# Dev / testing
+pytest>=8.0.0
+pytest-cov>=4.1.0
